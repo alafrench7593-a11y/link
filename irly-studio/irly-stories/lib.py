@@ -221,3 +221,20 @@ def render(frame, dur, vo, out, dips=(), sfx=(), track=None, track_start=0.0, tr
     for i in range(int(dur * FPS)):
         p.stdin.write(frame(i / FPS).convert('RGB').tobytes())
     p.stdin.close(); p.wait()
+
+# ---------- character library (ChatGPT sheets, upscaled + split by split_sheets.py) ----------
+LIBDIR = os.path.dirname(os.path.abspath(__file__)) + '/persos/cut'
+NINO_MAP = {'shock': 'nino_poses_A_1', 'blase': 'nino_poses_A_2', 'selfie': 'nino_poses_A_3', 'hope': 'nino_poses_A_4',
+            'cheers': 'nino_poses_A_5', 'wave': 'nino_poses_A_6', 'laptop': 'nino_poses_B_1', 'suitcase': 'nino_poses_B_2',
+            'sleep': 'nino_poses_B_3', 'run': 'nino_poses_B_4', 'surf': 'nino_poses_B_5', 'end': 'nino_poses_B_6',
+            'phone': 'nino_ref_7', 'walk': 'nino_ref_3', 'front': 'nino_ref_1'}
+INES_MAP = {'shock': 'ines_poses_A_1', 'blase': 'ines_poses_A_2', 'selfie': 'ines_poses_A_3', 'hope': 'ines_poses_A_4',
+            'cheers': 'ines_poses_A_5', 'wave': 'ines_poses_A_6', 'run': 'ines_poses_B_1', 'laptop': 'ines_poses_B_2',
+            'dance': 'ines_poses_B_3', 'surf': 'ines_poses_B_4', 'thumb': 'ines_poses_B_5', 'end': 'ines_poses_B_6',
+            'phone': 'ines_ref_7', 'walk': 'ines_ref_3', 'front': 'ines_ref_1'}
+FIG_MAP = {'blonde': 'figurants_A_1', 'curly': 'figurants_A_2', 'red': 'figurants_A_3', 'floral': 'figurants_A_4',
+           'ginger': 'figurants_A_5', 'beard': 'figurants_A_6', 'gecko': 'extras_1', 'gecko_wave': 'extras_2', 'grab': 'extras_3'}
+class Lib(Cast):
+    def __init__(self, mapping):
+        self.ch = {k: Image.open(f'{LIBDIR}/{v}.png').convert('RGBA') for k, v in {**mapping, **FIG_MAP}.items()}
+        self.cache = {}

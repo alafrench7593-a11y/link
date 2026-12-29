@@ -9,10 +9,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PH = os.path.dirname(HERE) + '/ep03_phuket'
 DUR = 33.0
 def b(x0, y0, x1, y1, k=1.0557): return tuple(int(v * k) for v in (x0, y0, x1, y1))
-NINO = Cast(HERE + '/art/sheet_full.png', {
-    'laptop': b(170, 30, 650, 770), 'gecko': b(875, 120, 1205, 765), 'phone': b(235, 820, 500, 1640),
-    'wave': b(850, 830, 1275, 1650), 'surfer': b(160, 1700, 555, 2525), 'ginger': b(860, 1690, 1250, 2520)})
-GIRLS = Cast(PH + '/art/sheet_femme.png', {'curly': b(210, 1735, 585, 2545), 'red': b(850, 1725, 1295, 2545)})
+NINO = Lib(NINO_MAP)
+GIRLS = NINO
 CHUNKS = load_words(HERE + '/audio/words.json')
 
 def sky(d, top, bot, h0, h1):
@@ -67,7 +65,7 @@ def bubble(img, lines, x0, y0):
     d.rectangle((x0 + 124, y0 + h - 12, x0 + 196, y0 + h - 2), fill=(255, 255, 255))
     for i, l in enumerate(lines): d.text((x0 + 40, y0 + 30 + i * 70), l, font=f, fill=INK)
 
-MONTAGE = [('Réveil.', 'villa'), ('MacBook.', 'villa'), ('Salle de sport.', 'villa'), ('Livraison Grab.', 'night'), ('Netflix.', 'night'), ('Dodo.', 'night')]
+MONTAGE = [('Réveil.', 'villa', 'blase'), ('MacBook.', 'villa', 'laptop'), ('Salle de sport.', 'villa', 'run'), ('Livraison Grab.', 'night', 'grab'), ('Netflix.', 'night', 'laptop'), ('Dodo.', 'night', 'sleep')]
 EXTRA = [(5.4, 9.4, 'Son meilleur pote : son livreur Grab.'), (20.4, 24.4, 'Coworking, surf, scooter, sunsets…'),
          (24.5, 28.4, 'Ah ouais… maintenant tu me calcules plus ?')]
 FEET = 1830
@@ -80,22 +78,23 @@ def frame(t):
         if t >= 4.55:
             g = NINO('gecko', 330); img.alpha_composite(g.rotate(-90, expand=True), (W - 380, int(380 + (1 - pop(t, 4.55, .3)) * 60)))
     elif t < 9.5:
-        i = min(5, int((t - 5.4) / .68)); label, bgk = MONTAGE[i]
+        i = min(5, int((t - 5.4) / .68)); label, bgk, pose = MONTAGE[i]
         img = BG[bgk].convert('RGBA'); s = 1 + .04 * ((t - 5.4) % .68)
-        place(img, NINO('laptop', 1000 * s), 520 + (i % 2) * 40 - 20, FEET)
+        hh = {'grab': 820, 'sleep': 420, 'laptop': 1000}.get(pose, 1130)
+        place(img, NINO(pose, hh * s), 540, FEET - (60 if pose == 'sleep' else 0))
         pill(img, label, 540, 300 + int((1 - pop(t, 5.4 + i * .68, .15)) * 40))
     elif t < 12.0:
         img = BG['villa'].convert('RGBA'); s = 1 + .03 * (t - 9.5)
-        place(img, NINO('phone', 1130 * s), 540, FEET)
+        place(img, NINO('hope', 1150 * s), 540, FEET)
     elif t < 20.4:
         img = phone_scene(BG['villa'], real_screen(t), t, 12.0, "Vrai écran de l'app IRLY · contenu de démo")
     elif t < 24.5:
         img = BG['beach'].convert('RGBA'); s = 1 + .012 * (t - 20.4)
-        for cast, k, x, hh in ((GIRLS, 'curly', 110, 930), (NINO, 'surfer', 330, 960), (GIRLS, 'red', 975, 930), (NINO, 'ginger', 790, 950), (NINO, 'wave', 560, 1060)):
+        for cast, k, x, hh in ((NINO, 'curly', 110, 910), (NINO, 'ginger', 320, 920), (NINO, 'red', 975, 900), (NINO, 'beard', 775, 930), (NINO, 'surf', 545, 1040)):
             place(img, cast(k, hh * s), 540 + (x - 540) * s, FEET)
     elif t < 28.5:
         img = BG['night'].convert('RGBA')
-        place(img, NINO('gecko', 900), 540, FEET)
+        place(img, NINO('gecko', 1000), 540, FEET)
         if t > 24.8: bubble(img, ['Ah ouais…', 'maintenant tu me', 'calcules plus ?'], 150, 300)
     else:
         img = endcard(t, 28.5, 'Change de vie.', 'Crée ton cercle.', 'IRLY BALI', '100 % gratuit · getirly.fr')

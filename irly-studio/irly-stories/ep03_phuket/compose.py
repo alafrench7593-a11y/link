@@ -13,12 +13,8 @@ DUR = 33.0
 INSTRU = HERE + '/audio/instru.mp3'
 
 def b(x0, y0, x1, y1, k=1.0557): return tuple(int(v * k) for v in (x0, y0, x1, y1))
-NINO = Cast(HERE + '/art/sheet_full.png', {
-    'shock': b(195, 25, 625, 835), 'selfie': b(855, 55, 1335, 825), 'hope': b(215, 855, 515, 1665),
-    'cheers': b(845, 845, 1285, 1665), 'blonde': b(215, 1675, 565, 2560), 'floral': b(855, 1695, 1265, 2540)})
-GIRLS = Cast(HERE + '/art/sheet_femme.png', {
-    'shock': b(140, 30, 600, 835), 'selfie': b(830, 30, 1180, 830), 'hope': b(240, 875, 535, 1690),
-    'cheers': b(810, 845, 1285, 1690), 'curly': b(210, 1735, 585, 2545), 'red': b(850, 1725, 1295, 2545)})
+NINO = Lib(NINO_MAP)
+GIRLS = Lib(INES_MAP)
 
 # ---------- per-version script ----------
 if V == 'homme':
@@ -26,7 +22,7 @@ if V == 'homme':
     NOTIFS = (('Karim', 'Frérot finalement je viens pas.'), ('Hugo', "J'ai plus de budget."), ('Léo', 'Ma meuf veut pas.'))
     CHAT = ('Les gars', 'Karim, Hugo, Léo', (('Karim', "Frérot, c'est qui", 'tous ces gens ?'), ('Hugo', '???', None), ('Léo', 'On peut encore', 'venir ?')))
     END2 = 'Reviens avec des potes.'
-    GROUP = lambda s: (('g', 'blonde', NINO, 170, 980), ('g', 'curly', GIRLS, 410, 980), ('g', 'floral', NINO, 900, 1000), ('h', 'cheers', NINO, 640, 1080))
+    GROUP = lambda s: (('g', 'blonde', NINO, 110, 900), ('g', 'curly', NINO, 320, 910), ('g', 'red', NINO, 975, 900), ('g', 'floral', NINO, 770, 920), ('h', 'cheers', NINO, 545, 1030))
     CHUNKS = load_words(HERE + '/audio/words.json'); VO = HERE + '/audio/vo.mp3'; TRACK_VOL = 0.22
     EXTRA = [(21.6, 24.8, 'Trois jours plus tard…'), (25.3, 27.6, "Frérot, c'est qui tous ces gens ?"), (27.6, 29.0, 'Nino range son téléphone.')]
 else:
@@ -34,7 +30,7 @@ else:
     NOTIFS = (('Léa', 'Finalement je viens plus…'), ('Sarah', "Mon boss m'a refusé mes congés."), ('Chloé', 'Mon mec veut pas.'))
     CHAT = ('Les copines', 'Léa, Sarah, Chloé', (('Léa', "Meuf, c'est qui", 'toutes ces filles ?'), ('Sarah', '???', None), ('Chloé', 'On peut encore', 'venir ?')))
     END2 = 'Reviens avec des copines.'
-    GROUP = lambda s: (('g', 'curly', GIRLS, 175, 990), ('g', 'blonde', NINO, 410, 960), ('g', 'red', GIRLS, 900, 990), ('h', 'cheers', GIRLS, 650, 1080))
+    GROUP = lambda s: (('g', 'curly', GIRLS, 110, 910), ('g', 'blonde', GIRLS, 320, 900), ('g', 'red', GIRLS, 975, 900), ('g', 'beard', GIRLS, 775, 930), ('h', 'cheers', GIRLS, 545, 1030))
     VO = None; TRACK_VOL = 0.55; EXTRA = []
     LINES = [(5.1, 7.2, 'Ses copines lui ont mis un plan.'), (7.2, 9.0, 'Jour 3 en Thaïlande.'),
              (9.0, 10.65, 'Sa seule conversation : la dame du massage.'), (10.65, 13.3, 'Puis elle tombe sur IRLY.'),
@@ -203,7 +199,7 @@ FEET = 1830
 def frame(t):
     if t < 5.1:
         img = BG['airport'].convert('RGBA')
-        place(img, HERO('shock', 1130), 560, FEET)
+        place(img, HERO('shock', 1150), 540, FEET)
         if t < 2.3:
             hook(img, *HOOK)
             if t > .4: tag(img, NAME, 300, 1220)
@@ -213,7 +209,7 @@ def frame(t):
                 if t >= t0: notif(img, who, msg, 120 + i * 190, pop(t, t0, .2))
     elif t < 10.65:
         img = BG['beach'].convert('RGBA'); s = 1 + .01 * (t - 5.1)
-        place(img, HERO('selfie', 1110 * s), 560, FEET)
+        place(img, HERO('selfie', 1150 * s), 540, FEET)
         if 7.2 < t < 10.6: tag(img, 'Jour 3.', 250, 1080)
     elif t < 13.3:
         img = BG['beach'].convert('RGBA'); s = 1 + .03 * (t - 10.65)
@@ -228,7 +224,7 @@ def frame(t):
         img = phone_scene(BG['sunset'], chat_screen(t), t, 24.8, 'Exemple fictif')
     elif t < 29.0:
         img = BG['sunset'].convert('RGBA')
-        place(img, HERO('hope', 1150), 540, FEET)
+        place(img, HERO('end', 1150), 540, FEET)
     else:
         img = endcard(t, 29.0, 'Pars solo.', END2, 'IRLY THAÏLANDE', '100 % gratuit · getirly.fr')
     captions(img, t, CHUNKS, cy=300 if (13.3 <= t < 21.6 or 24.8 <= t < 27.6) else 1560, extra=EXTRA)
