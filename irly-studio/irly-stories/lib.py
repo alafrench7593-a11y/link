@@ -65,10 +65,10 @@ def pop(t, t0, d=.25): return ease((t - t0) / d)
 def text_stroke(d, xy, s, f, fill, stroke=10, anchor='mm'):
     d.text(xy, s, font=f, fill=fill, stroke_width=stroke, stroke_fill=INK, anchor=anchor)
 
-def hook(img, line1, line2, y=250):
+def hook(img, line1, line2, y=250, s1=88, s2=92):
     d = ImageDraw.Draw(img)
-    text_stroke(d, (540, y), line1, font(FONT_D, 88), (255, 255, 255))
-    f2 = font(FONT_D, 92); tw = d.textlength(line2, font=f2)
+    text_stroke(d, (540, y), line1, font(FONT_D, s1), (255, 255, 255))
+    f2 = font(FONT_D, s2); tw = d.textlength(line2, font=f2)
     bx = Image.new('RGBA', (W, H), (0, 0, 0, 0)); bd = ImageDraw.Draw(bx)
     bd.rounded_rectangle((540 - tw / 2 - 40, y + 65, 540 + tw / 2 + 40, y + 200), 20, fill=GOLD + (255,), outline=INK, width=7)
     img.alpha_composite(bx.rotate(-2.5, center=(540, y + 130), resample=Image.BICUBIC))
