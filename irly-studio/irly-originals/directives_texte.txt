@@ -1,0 +1,1598 @@
+irly / originals                                                          DIRECTIVE PRIORITAIRE
+
+
+INSTRUCTION À EXÉCUTER EN PREMIER
+
+
+
+
+Repartir de la méthode HOMI
+Même niveau de rigueur, de validation visuelle et de correction itérative. Conserver la DA console
+rétro d’IRLY, pas l’esthétique de l’application HOMI.
+
+
+   ORDRE P0 / PRÉVAUT SUR LES ANCIENS PROMPTS
+
+   Arrête la production Blender actuelle si elle ne respecte pas les maquettes. Ne reconstruis plus
+   les personnages avec des formes primitives ou des meshes génériques. Les maquettes des
+   trois épisodes sont la référence obligatoire. Aucun contournement par une animation cubique
+   ou un filtre pixelisé.
+
+
+1. Pipeline imposé
+Claude Code orchestre et vérifie. ChatGPT Image Generation produit les 12 images indépendantes (4
+par épisode), en réutilisant les références de Nino et des décors. Higgsfield/Kling 4.5, mode Frames,
+anime chaque image ; un modèle équivalent n’est accepté que sur demande explicite. ElevenLabs
+produit les voix ; FFmpeg assemble, incruste les captures IRLY et exporte.
+
+2. Sources et accès
+Commence par identifier les outils réellement accessibles, les références et les captures IRLY
+disponibles. Si un connecteur ou compte manque, signale-le et fournis le prompt prêt à lancer
+manuellement. Ne prétends pas avoir appelé un outil non disponible et ne substitue pas un rendu
+procédural.
+
+3. Règle visuelle stricte
+Humains 3D texturés, volumes anatomiques crédibles, cheveux polygonaux, vêtements avec
+coutures et plis, textures vieillies basse résolution, lumière diffuse précalculée, couleurs mates, léger
+aliasing et jeu d’acteur rigide. Décors habités et plausibles. Pas de personnage cubique, ni style
+Minecraft, Roblox, Pixar ou rendu 3D moderne brillant.
+
+4. Respect du storyboard
+Reconstitue séparément chaque case du montage 2 × 2 en format 9:16 ; ne l’étire pas et ne l’anime
+pas en bloc. Préserve cadrage, expression, positions et accessoires. Aucun changement de visage, de
+vêtement, d’histoire ou de dialogue. Ne copie aucun asset ou personnage d’un jeu existant.
+
+
+   CRITÈRE DE REFUS
+
+   Un rendu éloigné de la référence n’est pas un livrable. Corriger la source ou régénérer la scène
+   : jamais maquiller un mauvais résultat par un filtre, du flou ou du montage.
+
+
+
+
+VERSION 02   /   PROMPT À TRANSMETTRE À CLAUDE                                                   V2 / 01
+irly / originals                                                            DIRECTIVE PRIORITAIRE
+
+
+PROCESSUS DE PRODUCTION
+
+
+
+
+Exécution et validations
+Générer → inspecter → comparer aux maquettes → corriger → valider. Répéter cette boucle
+comme méthode de contrôle qualité.
+
+5. Validation progressive du pilote
+Produis d’abord uniquement Dubaï. Prépare un photogramme du plan 1 avec Nino et Sami ; présente
+la référence à côté du résultat. Après validation de l’image, prépare un test d’animation de 3 à 4
+secondes. Ne lance pas les 12 générations avant validation du test et du coût si des crédits sont
+nécessaires.
+
+6. Prompt image-to-video commun (EN)
+Animate the supplied reference frame as an authentic early-2000s console game cutscene. Preserve
+character identity, face shape, outfit, realistic proportions, low-resolution textures, objects, framing
+and baked lighting. Use limited, stiff facial motion, deliberate head turns, awkward pauses and a
+steady game camera. No morphing, no new objects, no redesign, no modern cinematic look, no
+generated text.
+
+7. Trois épisodes imposés
+DUBAÏ : la solitude d’un expatrié, dont le seul contact familier est le livreur.
+BALI : le digital nomad solitaire dont le collègue est son ordinateur.
+THAÏLANDE : ses amis ont annulé leurs vacances ; il rencontre des francophones sur IRLY. Suivre les
+4 plans, les dialogues et les chutes exactes en annexe.
+
+8. Montage et format final
+15 secondes par épisode, 4 plans, 1080 × 1920, MP4 H.264, voix françaises distinctes, bruitages
+originaux, sous-titres ajoutés en postproduction. Aucune musique protégée ni watermark. Incruster
+une véritable capture d’IRLY si disponible ; à défaut, conserver l’écran neutre ou utiliser un insert
+éditorial clairement fictif. Prononcer IRLY « early ».
+
+9. Feu vert avant livraison
+Vérifie les mains, les visages, la synchronisation labiale, la continuité des objets, les textures, les
+regards, la lisibilité de l’accroche et la chute. Aucun morphing. Si la scène ne respecte pas la
+maquette, régénère-la. Une scène correcte est préférable à trois vidéos hors brief.
+
+
+   DOCUMENT DE RÉFÉRENCE
+
+   Les 30 pages suivantes contiennent les 3 maquettes, la fiche personnages, les références
+   visuelles, les scripts et les 24 prompts. En cas de conflit sur la méthode de production, ces deux
+   premières pages ont priorité.
+
+
+
+
+VERSION 02   /   PROMPT À TRANSMETTRE À CLAUDE                                                     V2 / 02
+irly
+ORIGINALS / MAQUETTES DE PRODUCTION
+
+
+
+
+3 épisodes.
+12 plans de référence.
+Ce document réunit la direction visuelle validable, les trois storyboards et le prompt
+maître intégral à transmettre à Claude.
+
+
+
+
+01 / DUBAÏ                          02 / BALI                           03 / THAÏLANDE
+Mon seul pote, c’est le livreur Mon collègue, c’est mon ordi            Quatre sur WhatsApp, un à
+                                                                        Phuket
+
+
+
+   ORDRE À CLAUDE
+
+   Utilise les maquettes ci-après comme références d’identité, de lumière, de cadrage et de décor.
+   Ne redessine pas Nino et ne remplace pas les scènes par des formes primitives. Recrée chaque
+   plan séparément en 9:16 ; ne génère pas une vidéo à partir du montage 2 × 2.
+
+
+
+
+15 s / 4 plans par épisode / annexe : prompt maître original 24 pages
+irly / originals                                                                                                                   MAQUETTES MAÎTRES
+
+
+FICHE VERROUILLÉE
+
+
+
+Nino & Sami
+Cette planche fixe le visage, la tenue, les accessoires et le style 3D du pilote.
+
+
+
+
+Claude : utiliser Nino comme référence d’identité dans les 12 plans. Sami reste le même livreur dans les plans Dubaï (tenue sportive au padel). Pour Bali et
+Thaïlande, ancrer les secondaires sur les visages des storyboards.
+
+CHARACTER BIBLE / IDENTITÉS ORIGINALES                                                                                                                    VISUEL 02
+irly / originals                                                                     MAQUETTES MAÎTRES
+
+
+ÉPISODE 01 / DUBAÏ
+
+
+
+Mon seul pote, c’est le livreur
+POV : ton seul pote à Dubaï, c’est ton livreur.
+
+
+
+
+ORDRE DE LECTURE : HAUT GAUCHE → HAUT DROITE → BAS GAUCHE → BAS DROITE
+
+ 0-3 s / Nino tend un café.                              3-7 s / Sami reste sérieux.
+ « Tu restes prendre un café ? »                         « Frérot, je livre juste. »
+
+
+ 7-11 s / Découverte d’IRLY Dubai.                       11-15 s / Sami au padel.
+ Écran à compositer : « Padel ce soir ? »                « J’ai fini ma tournée. »
+
+
+
+
+IRLY DUBAÏ / STORYBOARD ORIGINAL                                                                         VISUEL 03
+irly / originals                                                                  MAQUETTES MAÎTRES
+
+
+ÉPISODE 02 / BALI
+
+
+
+Mon collègue, c’est mon ordi
+POV : t’as quitté la France pour travailler seul à Bali.
+
+
+
+
+ORDRE DE LECTURE : HAUT GAUCHE → HAUT DROITE → BAS GAUCHE → BAS DROITE
+
+ 0-3 s / Nino seul, deux cafés.                            3-7 s / Le second est pour l’ordinateur.
+ « Deux cafés ? »                                          « Un pour mon collègue. »
+
+
+ 7-11 s / Clara propose une sortie.                        11-15 s / Nino emporte son ordinateur.
+ « Sunset ce soir sur IRLY ? »                             Regard incrédule de Clara. Silence.
+
+
+
+
+IRLY BALI / STORYBOARD ORIGINAL                                                                       VISUEL 04
+irly / originals                                                               MAQUETTES MAÎTRES
+
+
+ÉPISODE 03 / THAÏLANDE
+
+
+
+Quatre sur WhatsApp, un à Phuket
+POV : tes potes t’ont mis un plan pour la Thaïlande.
+
+
+
+
+ORDRE DE LECTURE : HAUT GAUCHE → HAUT DROITE → BAS GAUCHE → BAS DROITE
+
+ 0-3 s / Seul à l’hôtel, ses amis annulent.              3-7 s / Le réceptionniste s’étonne.
+ Messages d’annulation ajoutés au montage.               « Vous êtes combien ? » / « Quatre sur WhatsApp. »
+
+
+ 7-11 s / Découverte d’IRLY Thaïlande.                   11-15 s / Dîner avec de nouveaux amis.
+ Insert : « Des Français à Phuket ce soir ? »            « Tes potes viennent ? » Regard caméra.
+
+
+
+
+IRLY THAÏLANDE / STORYBOARD ORIGINAL                                                                          VISUEL 05
+irly / originals                                                              MAQUETTES MAÎTRES
+
+
+CONSIGNE NON NÉGOCIABLE
+
+
+
+Comment utiliser ces maquettes
+Cette section est destinée directement à Claude ; elle complète les 24 pages du prompt maître original qui
+suivent.
+1. RÉFÉRENCES MAÎTRES
+Extraire la fiche Nino & Sami et chacune des trois planches. Employer la même identité Nino, tenue,
+silhouette, sacoche, téléphone et proportions dans chaque génération. Les personnages
+secondaires sont ancrés par les plans associés ; créer leur fiche d’identité à partir de ces visuels
+uniquement.
+
+2. GÉNÉRER LES 12 KEYFRAMES
+Chaque storyboard est un assemblage visuel de quatre cadrages. Ne pas envoyer la planche
+composite à un modèle vidéo. Reconstituer les quatre compositions séparément en 1080 × 1920 /
+9:16, en utilisant la planche et le personnage comme références. Préserver les décors et les
+accessoires, ne pas étirer l’image.
+
+3. ANIMER PLAN PAR PLAN
+Appliquer les prompts image-to-video et dialogues horodatés de l’annexe. Limiter l’action à un
+mouvement court, rigidité naturelle et regards discrets. La chute et le dernier regard doivent rester
+lisibles. Ne pas inventer de transitions, de visages ou de plans supplémentaires.
+
+4. INTÉGRER L’APPLICATION
+Les écrans vides sont intentionnels : utiliser une vraie capture autorisée d’IRLY si disponible, sinon
+un insert éditorial fictif explicite. Les accroches POV, sous-titres et annulations WhatsApp sont
+ajoutés au montage. Aucun texte ou interface fictive incrusté par le générateur image.
+
+5. VÉRIFICATION AVANT EXPORT
+Comparer chaque keyframe aux maquettes. Si les décors, anatomies, vêtements, lumière et
+visages changent ou si le rendu ressemble à des formes primitives, recommencer. Les maquettes
+sont des images de direction artistique générées, pas des modèles 3D ni des clips définitifs.
+
+  ANNEXE : PROMPT MAÎTRE
+  Les pages suivantes reprennent le brief intégral d’origine. Leurs renvois de pages correspondent à leur
+  pagination interne imprimée.
+
+
+
+
+GUIDE DE PRODUCTION / LIEN AVEC LE PROMPT MAÎTRE                                                       VISUEL 06
+irly
+ORIGINALS / PRODUCTION BIBLE
+
+
+
+
+3 épisodes.
+Un personnage.
+Une vraie série.
+PROMPT MAÎTRE CLAUDE
+Cinématiques 3D rétro, humour impassible, expatriation et vacances. Viser
+l’esthétique de consoles 2001-2004, sans reproduire un jeu ou un personnage
+existant.
+
+
+
+  01 / DUBAÏ
+  La solitude, même au milieu des tours.
+
+
+
+  02 / BALI
+  Le digital nomad qui n’a que son PC.
+
+
+
+  03 / THAÏLANDE
+  Les potes ont annulé. Pas les vacances.
+
+
+
+
+15 s   /   9:16   /   4 plans   /   12 prompts image + 12 prompts animation
+irly / originals                                                              PRODUCTION BIBLE
+
+
+
+01 / RÉFÉRENCES VISUELLES
+
+
+
+
+Référence 01 : le jeu d’acteur
+Capture fournie par le commanditaire, à utiliser comme référence d’esthétique uniquement.
+
+
+
+
+Ce que Claude doit retenir
+• Visages semi-réalistes anguleux, coiffures 3D en grosses mèches, corps adultes aux proportions
+   crédibles.
+
+• Textures photographiques basse résolution sur les vêtements, intérieurs encombrés et ombres
+   douces précalculées.
+
+• Une image immédiatement lisible, une phrase POV en haut et une courte réplique en bas. Pas de
+   HUD envahissant.
+
+• Expressions blasées, silence, plans moyens et rapprochements sobres ; le comique vient de la
+   situation, pas d’effets visuels.
+
+
+   CRITÈRE ÉLIMINATOIRE
+
+   Si la première image évoque Minecraft, Roblox, des figurines cubiques ou une maquette de
+   formes primitives, rejeter le rendu. La référence impose de vrais volumes humains texturés.
+
+
+
+
+IRLY   •   VERSION 01   /   PROMPT CLAUDE                                                          02
+irly / originals                                                                  PRODUCTION BIBLE
+
+
+
+01 / RÉFÉRENCES VISUELLES
+
+
+
+
+Référence 02 : le rendu humain
+Capture fournie par le commanditaire. Observer le niveau de détail du maillage, du tissu et de la
+lumière.
+
+
+
+
+Ce que Claude doit retenir
+• Silhouette humaine complète, vêtements avec vrais plis et contour du corps ; bannir les formes
+   cubiques.
+
+• Décor crédible avec géométrie, textures de façade, trottoirs, objets et lumière cohérente.
+• Produit intégré à la narration sans écran publicitaire géant. Pour IRLY, le téléphone et les échanges
+   font partie de l’action.
+
+• Ne pas copier les visages, vêtements imprimés, véhicules, logos, personnages, compositions exactes
+   ou assets de ces captures.
+
+
+   CRITÈRE ÉLIMINATOIRE
+
+   Si la première image évoque Minecraft, Roblox, des figurines cubiques ou une maquette de
+   formes primitives, rejeter le rendu. La référence impose de vrais volumes humains texturés.
+
+
+
+
+IRLY   •   VERSION 01   /   PROMPT CLAUDE                                                             03
+irly / originals                                                               PRODUCTION BIBLE
+
+
+
+02 / PROMPT MAÎTRE
+
+
+
+
+Mission et règles du format
+Claude : considère chaque page de ce PDF comme une instruction de production. Les 3 épisodes
+sont imposés ; ne détourne pas les personas.
+
+
+Rôle
+Tu combines quatre expertises : stratégie de contenu court, écriture comique, direction artistique
+3D et ingénierie des prompts image-to-video. Ton travail est de produire une série originale, pas des
+spots publicitaires.
+
+Format verrouillé
+• Chaque épisode dure exactement 15 secondes après montage, vertical 1080 × 1920, quatre
+   plans (0-3 s, 3-7 s, 7-11 s, 11-15 s).
+
+• Première image = situation la plus drôle ou étrange, compréhensible sans son. Une seule idée
+   relatable, une escalade, une chute, une réaction figée.
+
+• Max. trois répliques courtes par épisode. Réserver au moins la dernière seconde au regard ou au
+   silence comique. Aucun monologue promotionnel.
+
+• Même personnage principal, même voix, mêmes caractéristiques physiques et tenue dans les
+   trois épisodes. Les décors et figurants sont propres à chaque ville.
+
+• Humour naturel français, un peu absurde, sans ridiculiser les expatriés ni les communautés
+   locales. IRLY résout naturellement le problème ; pas de promesse marketing artificielle.
+
+Produit et méthode
+IRLY est une application sociale pour rencontrer des gens, créer ou rejoindre des activités et des
+communautés. Ce n’est pas du dating. Le téléphone signature est visible ou manipulé dans chaque
+plan lorsque cela reste vraisemblable ; ne montrer l’écran que pour faire comprendre l’action.
+Utiliser une vraie capture de l’app si disponible, avec un écran composé en postproduction. Les
+dialogues, les chats et les activités du scénario sont fictifs, pas des preuves d’utilisation.
+
+
+   OBJECTIF DE PRODUCTION
+
+   Créer un univers de 100 épisodes possibles. Personnage + structure + rythme + humour sont
+   prioritaires. On ne revendique ni vues, ni revenus, ni probabilité de viralité à partir des
+   exemples.
+
+
+
+
+IRLY   •   VERSION 01   /   PROMPT CLAUDE                                                         04
+irly / originals                                                                    PRODUCTION BIBLE
+
+
+
+03 / DIRECTION ARTISTIQUE
+
+
+
+
+Le style rétro authentique
+Les deux références doivent rester ouvertes pendant la création des personnages et des plans.
+Comparer les volumes et les textures, pas les personnages existants.
+
+
+Bloc visuel obligatoire (dans chaque prompt image)
+   LOOK / À REPRODUIRE EN ENTIER
+
+   Authentic early-2000s console game cutscene, textured low-poly human meshes, realistic adult
+   proportions, angular facial anatomy, chunky sculpted hair meshes, articulated hands, low-resolution
+   photographic textures, baked diffuse lighting, imperfect soft contact shadows, slight edge aliasing,
+   muted washed-out colors, vintage 480p render feel, realistically cluttered locations, grounded
+   camera, vertical 9:16.
+
+
+
+   NEGATIVE PROMPT / À AJOUTER EN ENTIER
+
+   No voxel, Minecraft, Roblox, Lego, 2D pixel art, chibi, cartoon eyes, primitive geometry, smooth
+   plastic skin, modern AAA or glossy rendering, empty set, generic skyline, morphing, identity drift,
+   extra limbs, warped hands, random branding, copied game assets, on-image captions, watermark.
+
+
+Caméra et matière
+• Cadres moyens/rapprochés. Personnages suffisamment grands ; ne pas montrer quatre corps
+   minuscules au milieu d’un décor vide.
+
+• Décors riches : matériaux, poussière, câbles, chaises, vrais objets, usure, silhouettes de fond
+   discrètes et non distrayantes.
+
+• Textures basses résolutions intégrées aux meshes ; pas de pixelisation grossière ajoutée pour
+   masquer un rendu médiocre.
+
+• Utiliser une lumière plausible selon le lieu : nuit intérieure Dubaï, lumière humide Bali, soirée
+   chaude Phuket. Respecter la direction des ombres entre les plans.
+
+• Pas de HUD, de barres de mission, de logo de console, de nom de jeu ou d’écran de chargement.
+   Priorité à l’image et à la réaction comique.
+
+   CONSIGNE
+
+   Avant animation, fournir un comparatif de 4 images du pilote avec les références visuelles. Si
+   la qualité est inférieure, corriger les images et les textures plutôt que de compenser avec du
+   montage.
+
+
+
+
+IRLY   •   VERSION 01   /   PROMPT CLAUDE                                                                 05
+irly / originals                                                                       PRODUCTION BIBLE
+
+
+
+04 / CHARACTER BIBLE
+
+
+
+
+Nino, le héros récurrent
+Un personnage 100 % original, sans lien visuel ou vocal avec les personnes de référence.
+Verrouiller la fiche avant la production.
+
+
+Identité fixe
+Nino, 27 ans, Français expatrié. Teint olive clair, cheveux châtains foncés ondulés courts avec raie
+imparfaite, mâchoire carrée, nez droit légèrement large, barbe de trois jours et sourcils épais.
+Silhouette adulte élancée, épaules normales. Polo vert olive #616C48, pantalon anthracite
+#292D32, baskets crème usées #C8C0AB, petite montre argentée et sacoche noire. Téléphone noir
+à coque mate. Il réagit calmement, regarde de côté et ne surjoue jamais.
+
+
+   PROMPT CHARACTER SHEET / NINO (EN)
+
+   Create an ORIGINAL fictional French adult male, 27, light olive skin, short wavy dark-brown side-parted
+   hair, square jaw, slightly broad straight nose, thick brows, three-day stubble, normal lean build. Worn
+   olive polo (#616C48), charcoal trousers (#292D32), scuffed cream sneakers (#C8C0AB), silver watch,
+   black crossbody bag, matte-black smartphone. Neutral expression, tired eyes, restrained dry humor.
+   Full-body front, side and 3/4 views plus close-up neutral, awkward side-eye, blank stare. Plain warm-gray
+   studio background; identical facial anatomy and outfit in each view. Authentic early-2000s console game
+   cutscene, textured low-poly human meshes, realistic adult proportions, angular facial anatomy, chunky
+   sculpted hair meshes, articulated hands, low-resolution photographic textures, baked diffuse lighting,
+   imperfect soft contact shadows, slight edge aliasing, muted washed-out colors, vintage 480p render
+   feel, realistically cluttered locations, grounded camera, vertical 9:16.
+
+
+Secondaires : références originales
+• Dubaï : Sami, livreur de 29 ans, peau mate, cheveux noirs courts, barbe fine, veste de travail ocre
+   sans marque ; au padel, t-shirt ocre sportif. Même visage.
+
+• Bali : serveur de café balinais de 30 ans, chemise beige, tablier brun ; Clara, voyageuse française,
+   26 ans, cheveux bouclés bruns, chemise bleu délavé.
+
+• Thaïlande : employé d’hôtel thaïlandais, 32 ans, uniforme crème ; groupe de trois voyageurs
+   adultes français au dîner, tenues estivales distinctes.
+
+Prompts secondaires
+Pour chacun, reprendre le même bloc LOOK et NEGATIVE, préciser âge, morphologie, visage, peau,
+cheveux, palette des vêtements et détail distinctif. Fournir vues face/profil/trois-quarts + gros plan.
+Ne pas réutiliser les traits de Nino.
+
+
+   VERROUILLAGE
+
+   Créer un ID visuel et un preset de voix par personnage ; stocker les images références.
+   Utiliser la même image d’identité/seed ou référence de personnage selon le modèle. Ne pas
+   recréer les visages entre les plans.
+
+
+
+
+IRLY   •   VERSION 01   /   PROMPT CLAUDE                                                                      06
+irly / originals                                                                PRODUCTION BIBLE
+
+
+
+05 / EXÉCUTION
+
+
+
+
+Pipeline Claude → images → vidéo
+Outil de référence : https://ps2-video-maker.vercel.app/ ; utiliser son principe de production de
+cinématiques 3D si accessible. Le rendu visuel prime sur la méthode.
+
+
+A. Préparation et hooks
+• Vérifier les capacités disponibles : GPT 6.3 Astra pour images si réellement accessible, Higgsfield
+   pour image-to-video, ElevenLabs pour voix, code/FFmpeg pour montage et exports. Ne pas
+   simuler une connexion ni promettre une production non effectuée.
+
+• Pour chaque destination : évaluer cinq hooks, un setup, une chute, une réaction et la raison de
+   taguer un ami. Le PDF fixe le scénario principal ; ne changer un hook que si plus lisible sans
+   modifier le persona.
+
+• Créer character sheet puis images d’ancrage du décor. Pour Dubaï, créer un plan pilote complet
+   de 4 keyframes ; faire valider ces quatre images et le personnage avant de générer la vidéo.
+
+B. Images et mouvements
+• Générer chaque image de départ en 9:16, avec références visage/tenue, décor et téléphone.
+   Ajouter le LOOK et le NEGATIVE à chacun des 12 prompts. Ne pas demander de texte exact à un
+   modèle image.
+
+• Pour Higgsfield : charger l’image de départ correspondante, joindre références si possible, limiter
+   chaque prompt de mouvement à 60 mots maximum. Ne décrire que les mouvements, vitesse,
+   regards, gestes et caméra.
+
+• Raccords : mémoriser positions, mains, objets, axe des regards, lumière et direction de
+   mouvement. Les sauts de lieu sont des coupes franches, pas des transformations.
+
+C. Audio et montage
+• Voix françaises naturelles, distinctes, cohérentes sur tous les épisodes. Nino parle calmement,
+   débit conversationnel, sans accélération ni pitch artificiel. Générer voix de chaque réplique
+   séparément, contrôler la prononciation d’IRLY (« early »).
+
+• Ajouter uniquement bruitages d’ambiance originaux et silence de chute. Fond musical facultatif :
+   musique originale discrète uniquement, jamais un extrait de jeu, radio ou titre protégé.
+
+• Monter 4 plans, ajouter sous-titres en postproduction, vérifier le timing et exporter MP4 H.264
+   AAC, 1080 × 1920, 30 fps de sortie (le mouvement peut être volontairement saccadé).
+
+   SÉQUENCE STRICTE
+
+   Valider DA et pilote Dubaï avant de produire Bali et Thaïlande. Si accès à un outil manquant,
+   livrer les prompts et préciser le blocage réel, sans remplacer le style par des primitives.
+
+
+
+
+IRLY   •   VERSION 01   /   PROMPT CLAUDE                                                           07
+irly / originals                                                                  PRODUCTION BIBLE
+
+
+
+06 / ÉPISODE 01
+
+
+
+
+DUBAÏ - Mon seul pote, c’est le
+livreur
+15 secondes. Format POV. Une seule situation comique ; l’application reste un élément de
+l’histoire.
+
+
+   HOOK RETENU
+
+   POV : ton seul pote à Dubaï, c’est ton livreur.
+
+
+Persona et contexte
+Expatrié installé à Dubaï ; beaucoup de contacts, peu d’amitiés réelles. Il rêve de sorties simples
+plutôt que de rester seul dans son appartement.
+
+Setup
+Nino a préparé deux cafés, mais le seul visage familier qu’il voit ce soir est le livreur. IRLY lui donne
+une occasion de sortir et de rencontrer des gens.
+
+Chute
+Au padel, Nino découvre que le livreur a lui aussi rejoint la sortie. « J’ai fini ma tournée. » Regard
+caméra.
+
+Pourquoi on l’enverrait à un ami
+Les expatriés qui connaissent leur livreur mieux que leurs voisins ; le pote qui dit “on se capte”
+depuis des mois.
+
+Lieu à reconstruire
+Appartement moderne réaliste de Dubai Marina à la tombée de la nuit : porte d’entrée, petit salon
+vécu, deux tasses, eau et skyline derrière la fenêtre ; terrain de padel extérieur éclairé au dernier
+plan.
+
+Cinq hooks à tester (n’en afficher qu’un)
+• POV : ton seul pote à Dubaï, c’est ton livreur.
+• POV : un an à Dubaï et ton livreur connaît déjà ta vie.
+• POV : t’as 800 contacts et personne avec qui sortir.
+• POV : tu vis à Dubaï, mais tous tes week-ends sont en solo.
+• POV : même le livreur te voit plus souvent que tes potes.
+Miniature
+Utiliser le premier photogramme du plan 1, sans inventer une autre scène ; hook lisible en 2 lignes
+maximum. Tester le hook contre les quatre alternatives sans modifier la DA ni la chute.
+
+
+
+
+IRLY   •   VERSION 01   /   PROMPT CLAUDE                                                                08
+irly / originals                                                                   PRODUCTION BIBLE
+
+
+
+07 / PLAN 01 • DUBAÏ
+
+
+
+
+DUBAÏ / Le café de trop
+0 - 3 s • Plan 1/4 • Ajouter le NEGATIVE de la page 05 ; le LOOK est intégré dans le prompt
+image.
+
+
+Réalisation et jeu
+Caméra : Plan moyen, caméra intérieure à 35 mm simulés, à hauteur des yeux, fixe ; porte et
+deux tasses dans le même cadre.
+
+Action : Nino, téléphone dans sa main gauche, tend une tasse de la droite au livreur surpris. Le
+livreur porte un sac neutre. Dubaï visible par la baie vitrée ; Nino garde un sourire minuscule, trop
+sérieux.
+
+   DIALOGUE / INCRUSTATION
+
+   Nino : « Tu restes prendre un café ? »
+
+
+Audio : 0:00 petit bip de sonnette ; 0:02 froissement du sac. (temps secondes:images à 30 i/s)
+
+
+   IMAGE / GPT 6.3 ASTRA
+
+   Original Nino, olive polo, matte black phone in left hand, at the apartment doorway offering
+   one of two coffee mugs to Sami, original adult courier in unbranded ochre jacket holding a
+   delivery bag. Modern lived-in Dubai apartment, distant marina towers through dusk window,
+   warm interior lamp, shoes and mail by door. Eye-level medium shot, believable stiff
+   expressions: hopeful Nino, puzzled Sami. Both faces visible. Authentic early-2000s console
+   game cutscene, textured low-poly human meshes, realistic adult proportions, angular facial
+   anatomy, chunky sculpted hair meshes, articulated hands, low-resolution photographic
+   textures, baked diffuse lighting, imperfect soft contact shadows, slight edge aliasing, muted
+   washed-out colors, vintage 480p render feel, realistically cluttered locations, grounded
+   camera, vertical 9:16.
+
+
+
+   ANIMATION / HIGGSFIELD
+
+   Nino slowly extends the mug, looking hopeful. Sami stops, glances from the mug to Nino,
+   eyebrows barely lifting. The bag shifts slightly. Fixed eye-level camera, one awkward pause.
+   Maintain both identities, hands, props, light and framing. No extra characters or text.
+
+
+Raccord à verrouiller
+Vérifier que le hook est compris au premier photogramme, même sans audio. Confirmer identité,
+mains, téléphone et détails du décor avant animation.
+
+
+
+
+IRLY   •   VERSION 01   /   PROMPT CLAUDE                                                             09
+irly / originals                                                                      PRODUCTION BIBLE
+
+
+
+07 / PLAN 02 • DUBAÏ
+
+
+
+
+DUBAÏ / Le rappel à la réalité
+3 - 7 s • Plan 2/4 • Ajouter le NEGATIVE de la page 05 ; le LOOK est intégré dans le prompt
+image.
+
+
+Réalisation et jeu
+Caméra : Plan rapproché deux visages, léger contrechamp côté livreur ; coupe franche.
+
+Action : Sami ne prend pas la tasse. Il regarde Nino puis son sac. Nino regarde la seconde tasse,
+son sourire disparaît ; il garde son téléphone dans la main.
+
+   DIALOGUE / INCRUSTATION
+
+   Sami : « Frérot, je livre juste. »
+
+
+Audio : 3:05 petit bruit de sac ; 6:05 silence, léger bruit de clim. (temps secondes:images à 30 i/s)
+
+
+   IMAGE / GPT 6.3 ASTRA
+
+   Same Nino and Sami at the same apartment doorway, mug between them, Nino holding the
+   same phone. Medium close two-shot from courier side, slightly angled, same warm lamp and
+   dusk window. Sami looks deadpan toward Nino, Nino’s expression quietly collapses. Visible
+   textured clothing, facial geometry, realistic hands. Preserve exact prop positions and doorway
+   details. Authentic early-2000s console game cutscene, textured low-poly human meshes,
+   realistic adult proportions, angular facial anatomy, chunky sculpted hair meshes, articulated
+   hands, low-resolution photographic textures, baked diffuse lighting, imperfect soft contact
+   shadows, slight edge aliasing, muted washed-out colors, vintage 480p render feel, realistically
+   cluttered locations, grounded camera, vertical 9:16.
+
+
+
+   ANIMATION / HIGGSFIELD
+
+   Sami looks down at his bag and speaks briefly without smiling. Nino drops his eyes to the
+   untouched coffee; shoulders sink a little. Tiny rigid head turn, short silent beat. Camera
+   remains fixed. No new object, face change or generated text.
+
+
+Raccord à verrouiller
+Même décor, mêmes accessoires et mêmes identités que le plan 1. L’axe de regard et les gestes
+doivent rester cohérents au changement de cadre.
+
+
+
+
+IRLY   •   VERSION 01   /   PROMPT CLAUDE                                                                10
+irly / originals                                                                       PRODUCTION BIBLE
+
+
+
+07 / PLAN 03 • DUBAÏ
+
+
+
+
+DUBAÏ / Une sortie à portée de
+main
+7 - 11 s • Plan 3/4 • Ajouter le NEGATIVE de la page 05 ; le LOOK est intégré dans le prompt
+image.
+
+
+Réalisation et jeu
+Caméra : Gros plan téléphone dans la main, écran frontal stable, arrière-plan salon flou léger.
+
+Action : Nino ouvre IRLY Dubai et rejoint une activité padel illustrée par une vraie capture
+autorisée ou un insert textuel neutre en postproduction. Écran neutre à la génération, pas de
+fausse UI. Réaction discrète : petit mouvement de tête.
+
+   DIALOGUE / INCRUSTATION
+
+   Aucun dialogue. Insert postproduction : « Padel ce soir ? »
+
+
+Audio : 7:15 vibration courte ; 9:20 clic/tap doux. (temps secondes:images à 30 i/s)
+
+
+   IMAGE / GPT 6.3 ASTRA
+
+   Same Nino hand and signature matte-black smartphone, screen clean neutral blank for
+   post-production tracking, thumb beside screen without obscuring it. Close-up at the same
+   lived-in apartment, two coffee mugs and dusk window behind him. Matching warm baked
+   light, authentic low-resolution material textures. Screen legible in framing but no lettering, no
+   fictitious app interface. Authentic early-2000s console game cutscene, textured low-poly
+   human meshes, realistic adult proportions, angular facial anatomy, chunky sculpted hair
+   meshes, articulated hands, low-resolution photographic textures, baked diffuse lighting,
+   imperfect soft contact shadows, slight edge aliasing, muted washed-out colors, vintage 480p
+   render feel, realistically cluttered locations, grounded camera, vertical 9:16.
+
+
+
+   ANIMATION / HIGGSFIELD
+
+   Nino raises his phone slightly, taps once with the thumb, pauses, then gives a tiny nod visible
+   above the phone. Restrained camera push-in only a few centimeters. Keep the screen plane
+   stable for later tracking. No extra text or identity changes.
+
+
+Raccord à verrouiller
+Si l’écran apparaît, utiliser une capture autorisée en composition ou un insert éditorial de fiction.
+Aucun texte généré dans l’image. Garder le suivi du téléphone stable.
+
+
+
+
+IRLY   •   VERSION 01   /   PROMPT CLAUDE                                                                 11
+irly / originals                                                                  PRODUCTION BIBLE
+
+
+
+07 / PLAN 04 • DUBAÏ
+
+
+
+
+DUBAÏ / Le retour du livreur
+11 - 15 s • Plan 4/4 • Ajouter le NEGATIVE de la page 05 ; le LOOK est intégré dans le prompt
+image.
+
+
+Réalisation et jeu
+Caméra : Plan moyen serré au bord du terrain de padel ; Nino au premier plan et Sami à côté,
+groupe au fond.
+
+Action : Coupe : Sami, même visage, maintenant t-shirt ocre sportif, tient une raquette. Nino a
+toujours sa sacoche et son téléphone. Deux autres joueurs restent au fond. Nino se retourne
+lentement vers la caméra et reste figé.
+
+   DIALOGUE / INCRUSTATION
+
+   Sami : « J’ai fini ma tournée. »
+
+
+Audio : 11:05 rebond de balle ; 13:40 silence avec ambiance de terrain. (temps secondes:images à 30 i/s)
+
+
+   IMAGE / GPT 6.3 ASTRA
+
+   Same Nino in full signature olive outfit, phone and black crossbody bag, beside recognizable
+   Sami with identical face now in plain ochre sports shirt, holding a padel racket. Night outdoor
+   padel court in Dubai, glass court walls, floodlights, marina buildings distant, two unbranded
+   adult players already in background. Medium two-shot; Nino visibly baffled, Sami calm.
+   Authentic early-2000s console game cutscene, textured low-poly human meshes, realistic
+   adult proportions, angular facial anatomy, chunky sculpted hair meshes, articulated hands,
+   low-resolution photographic textures, baked diffuse lighting, imperfect soft contact shadows,
+   slight edge aliasing, muted washed-out colors, vintage 480p render feel, realistically cluttered
+   locations, grounded camera, vertical 9:16.
+
+
+
+   ANIMATION / HIGGSFIELD
+
+   Sami lifts his racket slightly, says his line matter-of-factly. Nino slowly turns toward camera,
+   expression blank. Background players remain subtly idle. Hold the last second on his awkward
+   stare. Static camera, no new entrants, no morphing or text.
+
+
+Raccord à verrouiller
+Coupe franche sur le nouveau cadrage ou lieu. Ne pas téléporter de personnage dans un clip.
+Maintenir la dernière seconde en réaction figée, puis hard cut.
+
+
+
+
+IRLY   •   VERSION 01   /   PROMPT CLAUDE                                                             12
+irly / originals                                                                PRODUCTION BIBLE
+
+
+
+06 / ÉPISODE 02
+
+
+
+
+BALI - Mon collègue, c’est mon
+ordi
+15 secondes. Format POV. Une seule situation comique ; l’application reste un élément de
+l’histoire.
+
+
+   HOOK RETENU
+
+   POV : t’as quitté la France pour travailler seul à Bali.
+
+
+Persona et contexte
+Digital nomad francophone à Bali : travail à distance, cafés et coworking, mais nouvelles rencontres
+difficiles ; la liberté géographique ne garantit pas une vie sociale.
+
+Setup
+Nino s’installe dans un café avec son ordinateur et deux cafés. Le second café est pour “son
+collègue” : le laptop. Une voyageuse l’invite à un sunset via IRLY Bali.
+
+Chute
+Au lieu de se lever normalement, Nino prend son ordinateur comme s’il comptait l’emmener au
+coucher du soleil. Clara le fixe ; lui reste absolument sérieux.
+
+Pourquoi on l’enverrait à un ami
+Les nomades qui passent leur séjour sur leur ordinateur et les amis qui réussissent à les faire
+décrocher.
+
+Lieu à reconstruire
+Café ouvert de Canggu : bois usé, carrelage, couvertures du menu, café glacé, ventilateur,
+végétation, scooters au loin et lumière humide d’après-midi.
+
+Cinq hooks à tester (n’en afficher qu’un)
+• POV : t’as quitté la France pour travailler seul à Bali.
+• POV : ton meilleur pote à Bali est ton Mac… enfin ton ordi.
+• POV : digital nomad, mais aucun ami hors de tes calls.
+• POV : tu vis à Bali et ton seul sunset est ta luminosité d’écran.
+• POV : ton serveur connaît ton café mieux que tes amis.
+Miniature
+Utiliser le premier photogramme du plan 1, sans inventer une autre scène ; hook lisible en 2 lignes
+maximum. Tester le hook contre les quatre alternatives sans modifier la DA ni la chute.
+
+
+
+
+IRLY   •   VERSION 01   /   PROMPT CLAUDE                                                          13
+irly / originals                                                                 PRODUCTION BIBLE
+
+
+
+07 / PLAN 01 • BALI
+
+
+
+
+BALI / Deux cafés pour un
+0 - 3 s • Plan 1/4 • Ajouter le NEGATIVE de la page 05 ; le LOOK est intégré dans le prompt
+image.
+
+
+Réalisation et jeu
+Caméra : Plan moyen à 35 mm simulés, table et chaise opposée visibles.
+
+Action : Nino, téléphone à côté de sa main, est seul. Un ordinateur ouvert est posé sur une chaise
+face à lui comme un compagnon. Le serveur tient deux cafés et regarde la table.
+
+   DIALOGUE / INCRUSTATION
+
+   Serveur : « Deux cafés ? »
+
+
+Audio : 0:00 ventilateur et ambiance café ; 1:20 tasses qui s’entrechoquent. (temps secondes:images à 30
+i/s)
+
+
+   IMAGE / GPT 6.3 ASTRA
+
+   Original Nino wearing signature olive polo, charcoal trousers, silver watch, matte phone
+   resting beside his hand, sitting alone at a worn wooden cafe table in Canggu. Open generic
+   laptop on opposite empty chair like an imaginary coworker. Balinese adult waiter in beige
+   shirt and brown apron holding two iced coffees, puzzled. Tropical greenery, scooters outside,
+   ceiling fan, humid daylight, medium eye-level composition. Authentic early-2000s console
+   game cutscene, textured low-poly human meshes, realistic adult proportions, angular facial
+   anatomy, chunky sculpted hair meshes, articulated hands, low-resolution photographic
+   textures, baked diffuse lighting, imperfect soft contact shadows, slight edge aliasing, muted
+   washed-out colors, vintage 480p render feel, realistically cluttered locations, grounded
+   camera, vertical 9:16.
+
+
+
+   ANIMATION / HIGGSFIELD
+
+   Waiter stops with two coffees, looks from Nino toward the empty chair, asks his question. Nino
+   barely raises his eyes. Fan turns slowly in background. Fixed camera and very restrained
+   movements, no new people or objects.
+
+
+Raccord à verrouiller
+Vérifier que le hook est compris au premier photogramme, même sans audio. Confirmer identité,
+mains, téléphone et détails du décor avant animation.
+
+
+
+
+IRLY   •   VERSION 01   /   PROMPT CLAUDE                                                            14
+irly / originals                                                                   PRODUCTION BIBLE
+
+
+
+07 / PLAN 02 • BALI
+
+
+
+
+BALI / Le collègue
+3 - 7 s • Plan 2/4 • Ajouter le NEGATIVE de la page 05 ; le LOOK est intégré dans le prompt
+image.
+
+
+Réalisation et jeu
+Caméra : Plan rapproché latéral, Nino et écran arrière de l’ordinateur dans le même champ.
+
+Action : Nino pousse le second café vers la chaise de l’ordinateur, sans sourire. Le serveur regarde
+le laptop et reste immobile, incrédule.
+
+   DIALOGUE / INCRUSTATION
+
+   Nino : « Un pour mon collègue. »
+
+
+Audio : 3:15 glissement de tasse sur bois ; 6:15 silence gênant. (temps secondes:images à 30 i/s)
+
+
+   IMAGE / GPT 6.3 ASTRA
+
+   Same Nino, waiter and Canggu cafe, matched table, iced coffees and laptop positioned on
+   opposite chair. Side medium close-up with Nino pushing one coffee toward the laptop, perfect
+   deadpan face, waiter looking at the machine with restrained confusion. Nino’s phone remains
+   beside his wrist. Tropical side light, textured table, menu and worn wooden chairs. Authentic
+   early-2000s console game cutscene, textured low-poly human meshes, realistic adult
+   proportions, angular facial anatomy, chunky sculpted hair meshes, articulated hands,
+   low-resolution photographic textures, baked diffuse lighting, imperfect soft contact shadows,
+   slight edge aliasing, muted washed-out colors, vintage 480p render feel, realistically cluttered
+   locations, grounded camera, vertical 9:16.
+
+
+
+   ANIMATION / HIGGSFIELD
+
+   Nino slides the second cup toward the laptop with one slow deliberate movement. Waiter
+   turns his head a few degrees toward the computer, freezes. Nino looks straight ahead without
+   smiling. Tiny handheld-style game-camera shift, no morphing, no added text.
+
+
+Raccord à verrouiller
+Même décor, mêmes accessoires et mêmes identités que le plan 1. L’axe de regard et les gestes
+doivent rester cohérents au changement de cadre.
+
+
+
+
+IRLY   •   VERSION 01   /   PROMPT CLAUDE                                                             15
+irly / originals                                                                  PRODUCTION BIBLE
+
+
+
+07 / PLAN 03 • BALI
+
+
+
+
+BALI / Vraie vie hors des calls
+7 - 11 s • Plan 3/4 • Ajouter le NEGATIVE de la page 05 ; le LOOK est intégré dans le prompt
+image.
+
+
+Réalisation et jeu
+Caméra : Plan moyen deux personnages, Clara déjà assise à la table voisine, écran du téléphone
+visible de biais.
+
+Action : Clara tourne son téléphone vers Nino et lui propose une sortie sunset sur IRLY Bali. Nino
+relève la tête, garde sa main sur le laptop. Utiliser un insert vérifié, pas de fausse UI.
+
+   DIALOGUE / INCRUSTATION
+
+   Clara : « Sunset ce soir sur IRLY ? »
+
+
+Audio : 7:10 notification douce ; 10:20 chaise qui bouge. (temps secondes:images à 30 i/s)
+
+
+   IMAGE / GPT 6.3 ASTRA
+
+   Same Nino and cafe, Clara already seated at neighboring table, original 26-year-old French
+   traveler with brown curls and faded-blue shirt, extending her phone toward him, neutral
+   screen for post compositing. Nino looks up from laptop and coffee, restrained curious
+   expression, his own matte phone nearby. Warm tropical afternoon, textured wooden
+   furniture, natural medium two-shot. Authentic early-2000s console game cutscene, textured
+   low-poly human meshes, realistic adult proportions, angular facial anatomy, chunky sculpted
+   hair meshes, articulated hands, low-resolution photographic textures, baked diffuse lighting,
+   imperfect soft contact shadows, slight edge aliasing, muted washed-out colors, vintage 480p
+   render feel, realistically cluttered locations, grounded camera, vertical 9:16.
+
+
+
+   ANIMATION / HIGGSFIELD
+
+   Clara lifts her phone and angles it toward Nino, speaks casually. Nino raises his head in one
+   stiff movement and glances at the screen. Small pause. Keep screen plane stable and props
+   consistent; no extra characters or generated text.
+
+
+Raccord à verrouiller
+Si l’écran apparaît, utiliser une capture autorisée en composition ou un insert éditorial de fiction.
+Aucun texte généré dans l’image. Garder le suivi du téléphone stable.
+
+
+
+
+IRLY   •   VERSION 01   /   PROMPT CLAUDE                                                               16
+irly / originals                                                                PRODUCTION BIBLE
+
+
+
+07 / PLAN 04 • BALI
+
+
+
+
+BALI / Le laptop invité
+11 - 15 s • Plan 4/4 • Ajouter le NEGATIVE de la page 05 ; le LOOK est intégré dans le prompt
+image.
+
+
+Réalisation et jeu
+Caméra : Plan rapproché à hauteur de poitrine, Clara à côté de Nino, sortie du café derrière eux.
+
+Action : Nino, debout, serre son ordinateur fermé contre lui et son téléphone dépasse de sa
+sacoche. Clara s’arrête, regarde l’ordinateur puis Nino. Il reste impassible, comme si c’était
+logique.
+
+   DIALOGUE / INCRUSTATION
+
+   Aucun dialogue. Chute visuelle ; dernière seconde figée.
+
+
+Audio : 11:10 très léger claquement du laptop ; 13:40 ambiance coupée brièvement sur le regard. (temps
+secondes:images à 30 i/s)
+
+
+   IMAGE / GPT 6.3 ASTRA
+
+   Same Nino and Clara at the open cafe exit, Nino upright clutching his closed generic laptop
+   against his chest like a precious companion, matte black phone visible in crossbody bag,
+   same olive outfit; Clara faces him with restrained bewildered side-eye. Scooter and tropical
+   backdrop behind, late afternoon light, medium chest-level frame, authentic human facial
+   meshes. Authentic early-2000s console game cutscene, textured low-poly human meshes,
+   realistic adult proportions, angular facial anatomy, chunky sculpted hair meshes, articulated
+   hands, low-resolution photographic textures, baked diffuse lighting, imperfect soft contact
+   shadows, slight edge aliasing, muted washed-out colors, vintage 480p render feel, realistically
+   cluttered locations, grounded camera, vertical 9:16.
+
+
+
+   ANIMATION / HIGGSFIELD
+
+   Nino grips the laptop and takes a tiny ready-to-leave step. Clara stops, looks down at the
+   laptop and slowly back to Nino. Nino stays solemn and motionless. Hold awkward eye contact
+   for final second; hard cut. No new objects or text.
+
+
+Raccord à verrouiller
+Coupe franche sur le nouveau cadrage ou lieu. Ne pas téléporter de personnage dans un clip.
+Maintenir la dernière seconde en réaction figée, puis hard cut.
+
+
+
+
+IRLY   •   VERSION 01   /   PROMPT CLAUDE                                                            17
+irly / originals                                                                PRODUCTION BIBLE
+
+
+
+06 / ÉPISODE 03
+
+
+
+
+THAÏLANDE - Quatre sur
+WhatsApp, un à Phuket
+15 secondes. Format POV. Une seule situation comique ; l’application reste un élément de
+l’histoire.
+
+
+   HOOK RETENU
+
+   POV : tes potes t’ont mis un plan pour la Thaïlande.
+
+
+Persona et contexte
+Vacancier français qui a réservé avec ses potes ; ils lui ont posé un lapin au dernier moment. Il part
+malgré tout et cherche d’autres francophones pour partager ses vacances.
+
+Setup
+À Phuket, Nino se retrouve seul après les annulations dans son groupe. Au lieu de gâcher ses
+vacances, il découvre la communauté IRLY Thaïlande pour trouver des Français en vacances.
+
+Chute
+Il mange avec ses nouveaux amis quand l’ancien groupe lui envoie encore « On confirme demain ».
+Nino regarde l’écran puis la caméra, impassible.
+
+Pourquoi on l’enverrait à un ami
+Les amis qui valident le voyage pendant six mois, puis annulent juste avant ; les voyageurs solo
+malgré eux.
+
+Lieu à reconstruire
+Lobby d’un petit hôtel de Phuket, ventilateur, comptoir, bagage cabine et brochures ; dernier plan,
+restaurant de rue animé le soir, plats thaïlandais, scooters, lumière chaude.
+
+Cinq hooks à tester (n’en afficher qu’un)
+• POV : tes potes t’ont mis un plan pour la Thaïlande.
+• POV : quatre billets prévus, un seul pote à l’aéroport.
+• POV : ton groupe WhatsApp est parti en vacances… sans partir.
+• POV : les potes annulent la veille mais ton billet est payé.
+• POV : voyage entre potes devenu voyage solo.
+Miniature
+Utiliser le premier photogramme du plan 1, sans inventer une autre scène ; hook lisible en 2 lignes
+maximum. Tester le hook contre les quatre alternatives sans modifier la DA ni la chute.
+
+
+
+
+IRLY   •   VERSION 01   /   PROMPT CLAUDE                                                           18
+irly / originals                                                                   PRODUCTION BIBLE
+
+
+
+07 / PLAN 01 • THAÏLANDE
+
+
+
+
+THAÏLANDE / Le départ du
+groupe… sans groupe
+0 - 3 s • Plan 1/4 • Ajouter le NEGATIVE de la page 05 ; le LOOK est intégré dans le prompt
+image.
+
+
+Réalisation et jeu
+Caméra : Plan moyen face au comptoir hôtelier, Nino et valise, téléphone à la main.
+
+Action : Nino seul devant le réceptionniste, une valise cabine, trois bracelets/passes touristiques
+neutres sur le comptoir. Ajouter en postproduction trois messages fictifs d’annulation : « Désolé
+frérot », « Plus de congés », « On remet ça ».
+
+   DIALOGUE / INCRUSTATION
+
+   Aucun dialogue. Hook et messages brefs suffisent.
+
+
+Audio : 0:10 trois vibrations rapprochées, 2:20 silence. (temps secondes:images à 30 i/s)
+
+
+   IMAGE / GPT 6.3 ASTRA
+
+   Original Nino in exact olive polo, charcoal trousers, cream shoes, black crossbody and matte
+   phone, alone at a modest Phuket hotel reception with one carry-on suitcase. Original Thai
+   adult clerk in cream uniform waits behind worn counter; three neutral excursion vouchers
+   beside Nino, fan, travel brochures, warm humid lighting, eye-level medium shot, deadpan
+   confusion. Leave room for later edited chat overlays, no words. Authentic early-2000s console
+   game cutscene, textured low-poly human meshes, realistic adult proportions, angular facial
+   anatomy, chunky sculpted hair meshes, articulated hands, low-resolution photographic
+   textures, baked diffuse lighting, imperfect soft contact shadows, slight edge aliasing, muted
+   washed-out colors, vintage 480p render feel, realistically cluttered locations, grounded
+   camera, vertical 9:16.
+
+
+
+   ANIMATION / HIGGSFIELD
+
+   Phone vibrates three times in Nino’s hand; he looks at it, stops and glances sideways at the
+   counter. Clerk remains politely still. Fan moves slowly. Fixed camera. Keep blank screen and
+   props in place; no new text or characters.
+
+
+Raccord à verrouiller
+Vérifier que le hook est compris au premier photogramme, même sans audio. Confirmer identité,
+mains, téléphone et détails du décor avant animation.
+
+
+
+
+IRLY   •   VERSION 01   /   PROMPT CLAUDE                                                             19
+irly / originals                                                                    PRODUCTION BIBLE
+
+
+
+07 / PLAN 02 • THAÏLANDE
+
+
+
+
+THAÏLANDE / Le groupe WhatsApp
+3 - 7 s • Plan 2/4 • Ajouter le NEGATIVE de la page 05 ; le LOOK est intégré dans le prompt
+image.
+
+
+Réalisation et jeu
+Caméra : Contrechamp serré à hauteur des yeux, cadre sur Nino et employé.
+
+Action : Le réceptionniste regarde les passes et demande combien ils sont. Nino, sans sourire,
+donne sa réponse. Le téléphone reste dans sa main. Le réceptionniste fixe son visage un court
+instant.
+
+   DIALOGUE / INCRUSTATION
+
+   Employé : « Vous êtes combien ? » / Nino : « Quatre sur WhatsApp. »
+
+
+Audio : 3:10 bruit de clé ou de papier ; 6:20 bref silence. (temps secondes:images à 30 i/s)
+
+
+   IMAGE / GPT 6.3 ASTRA
+
+   Same Nino and hotel clerk across the same Phuket reception counter, exact same carry-on
+   and vouchers, same warm light, phone in Nino’s right hand. Medium close two-shot from clerk
+   side. Clerk politely puzzled, Nino completely deadpan, both faces naturally angular, believable
+   hands and worn layered materials. No readable background logos or text. Authentic
+   early-2000s console game cutscene, textured low-poly human meshes, realistic adult
+   proportions, angular facial anatomy, chunky sculpted hair meshes, articulated hands,
+   low-resolution photographic textures, baked diffuse lighting, imperfect soft contact shadows,
+   slight edge aliasing, muted washed-out colors, vintage 480p render feel, realistically cluttered
+   locations, grounded camera, vertical 9:16.
+
+
+
+   ANIMATION / HIGGSFIELD
+
+   Clerk glances at the vouchers, says his short line. Nino raises his eyes, replies flatly without
+   smiling. Hold a brief pause while clerk stares. Slow minimal game-camera turn, no morphing
+   and no added text.
+
+
+Raccord à verrouiller
+Même décor, mêmes accessoires et mêmes identités que le plan 1. L’axe de regard et les gestes
+doivent rester cohérents au changement de cadre.
+
+
+
+
+IRLY   •   VERSION 01   /   PROMPT CLAUDE                                                              20
+irly / originals                                                                     PRODUCTION BIBLE
+
+
+
+07 / PLAN 03 • THAÏLANDE
+
+
+
+
+THAÏLANDE / Des Français en
+vacances
+7 - 11 s • Plan 3/4 • Ajouter le NEGATIVE de la page 05 ; le LOOK est intégré dans le prompt
+image.
+
+
+Réalisation et jeu
+Caméra : Gros plan écran téléphone stable, valise et réception en arrière-plan.
+
+Action : Nino découvre IRLY Thaïlande et une communauté ou activité de voyageurs
+francophones. En postproduction : écran autorisé ou insert neutre « Des Français à Phuket ce soir
+? ». Son doigt appuie, expression soulagée sans emphase.
+
+   DIALOGUE / INCRUSTATION
+
+   Aucun dialogue. Insert éditorial, scénario de fiction.
+
+
+Audio : 7:20 notification discrète ; 9:10 clic de confirmation. (temps secondes:images à 30 i/s)
+
+
+   IMAGE / GPT 6.3 ASTRA
+
+   Same Nino hand holding matte black phone front-facing, neutral blank display for authorized
+   app capture compositing. Phuket hotel counter and single carry-on softly in background;
+   warm consistent light. Thumb poised outside screen area. Slightly close face visible above
+   screen, restrained hopeful expression, realistic phone geometry, no invented UI or text.
+   Authentic early-2000s console game cutscene, textured low-poly human meshes, realistic
+   adult proportions, angular facial anatomy, chunky sculpted hair meshes, articulated hands,
+   low-resolution photographic textures, baked diffuse lighting, imperfect soft contact shadows,
+   slight edge aliasing, muted washed-out colors, vintage 480p render feel, realistically cluttered
+   locations, grounded camera, vertical 9:16.
+
+
+
+   ANIMATION / HIGGSFIELD
+
+   Nino brings phone toward camera slightly, taps once, pauses and nods almost imperceptibly.
+   Keep phone movement simple and screen planar for tracking. Do not animate UI or generate
+   extra text. No new characters.
+
+
+Raccord à verrouiller
+Si l’écran apparaît, utiliser une capture autorisée en composition ou un insert éditorial de fiction.
+Aucun texte généré dans l’image. Garder le suivi du téléphone stable.
+
+
+
+
+IRLY   •   VERSION 01   /   PROMPT CLAUDE                                                               21
+irly / originals                                                                   PRODUCTION BIBLE
+
+
+
+07 / PLAN 04 • THAÏLANDE
+
+
+
+
+THAÏLANDE / Le groupe qui
+confirme toujours
+11 - 15 s • Plan 4/4 • Ajouter le NEGATIVE de la page 05 ; le LOOK est intégré dans le prompt
+image.
+
+
+Réalisation et jeu
+Caméra : Plan moyen au restaurant en soirée ; Nino au premier plan, trois nouveaux amis naturels
+déjà installés.
+
+Action : Coupe franche : quatre personnes dînent, rient doucement. Le téléphone de Nino vibre ;
+postproduction : ancien chat « On confirme demain ». Un nouvel ami lui demande si ses potes
+arrivent. Nino lit le message puis se tourne vers caméra, silencieux.
+
+   DIALOGUE / INCRUSTATION
+
+   Nouvel ami : « Tes potes viennent ? »
+
+
+Audio : 11:15 vaisselle et rue ; 12:50 vibration ; 14:00 silence comique. (temps secondes:images à 30 i/s)
+
+
+   IMAGE / GPT 6.3 ASTRA
+
+   Same Nino, unchanged olive polo, in a bustling Phuket street restaurant at night, three
+   original French adult vacationers already seated around him, shared Thai dishes, steel
+   utensils, warm lanterns, scooters outside. His matte phone is in hand, neutral screen for post.
+   Medium shot, new friend looks at him, Nino’s expression deadpan. No branded signs or copied
+   characters. Authentic early-2000s console game cutscene, textured low-poly human meshes,
+   realistic adult proportions, angular facial anatomy, chunky sculpted hair meshes, articulated
+   hands, low-resolution photographic textures, baked diffuse lighting, imperfect soft contact
+   shadows, slight edge aliasing, muted washed-out colors, vintage 480p render feel, realistically
+   cluttered locations, grounded camera, vertical 9:16.
+
+
+
+   ANIMATION / HIGGSFIELD
+
+   Friend turns slightly toward Nino and asks the line. Phone vibrates; Nino glances down, then
+   slowly turns toward camera without smiling. Friends hold subtle idle movements, no one
+   enters. Hold silent final second, hard cut. No generated text, morphing or props changing.
+
+
+Raccord à verrouiller
+Coupe franche sur le nouveau cadrage ou lieu. Ne pas téléporter de personnage dans un clip.
+Maintenir la dernière seconde en réaction figée, puis hard cut.
+
+
+
+
+IRLY   •   VERSION 01   /   PROMPT CLAUDE                                                               22
+irly / originals                                                                       PRODUCTION BIBLE
+
+
+
+08 / DISTRIBUTION
+
+
+
+
+Publier comme une vraie série
+Finir avec le rire, pas avec un écran de vente. Les CTA restent en description ou en commentaire
+épinglé.
+
+
+01 / DUBAÏ
+   DESCRIPTION REELS / TIKTOK / SHORTS
+
+   Le jour où ton livreur devient ton partenaire de padel. ὢ À Dubaï aussi, on peut sortir de sa
+   routine. IRLY sur l’App Store et getirly.fr.
+   #Dubai #FrancaisADubai #ExpatDubai #DubaiLife #IRLY
+
+
+Suites possibles : Le pote qui habite à 8 minutes mais qu’on ne voit jamais. / Quand tout ton réseau est sur
+LinkedIn. / Quand ton dimanche se résume à la livraison.
+
+02 / BALI
+   DESCRIPTION REELS / TIKTOK / SHORTS
+
+   La meilleure vie à Bali… avec ton ordinateur comme meilleur pote. ὢ Rejoins les sorties et
+   rencontres IRLY Bali. App Store / getirly.fr.
+   #Bali #DigitalNomad #Canggu #FrancaisABali #IRLY
+
+
+Suites possibles : Quand tu dis que tu travailles depuis la plage, mais ton Wi-Fi lâche. / Quand ton seul
+contact local est ton barista. / Quand ton call tombe en plein sunset.
+
+03 / THAÏLANDE
+   DESCRIPTION REELS / TIKTOK / SHORTS
+
+   Quand le voyage entre potes devient un voyage solo… ὠ Trouve des francophones en vacances
+   sur IRLY Thaïlande. App Store / getirly.fr.
+   #Thailande #Phuket #VoyageSolo #Vacances #IRLY
+
+
+Suites possibles : Quand ils n’ont toujours pas envoyé l’argent de l’hôtel. / Quand tu devais partager la
+chambre avec trois potes. / Quand tes nouveaux potes de vacances connaissent mieux le trajet que toi.
+
+Protocole de lecture et itération
+Publier avec la même identité de série et une miniature accrocheuse. Comparer les premières
+secondes visionnées, la rétention à 3 s, le taux de complétion, les relectures, partages, visites de
+profil et clics vers l’app. Tester un seul élément créatif à la fois ; ne pas promettre des millions de
+vues.
+
+
+
+
+IRLY   •   VERSION 01   /   PROMPT CLAUDE                                                                   23
+irly / originals                                                                  PRODUCTION BIBLE
+
+
+
+09 / CONTRÔLE & LIVRAISON
+
+
+
+
+Gate qualité : rien ne sort sans
+validation
+Claude : vérifier les points ci-dessous et présenter les résultats factuels, pas des affirmations non
+contrôlées.
+
+
+Gate 1 - avant génération vidéo
+• Le character sheet est accepté ; le visage de Nino ne change dans aucun plan. Tous les
+   secondaires disposent de références distinctes.
+
+• Les 4 keyframes du pilote sont au niveau des captures : proportions crédibles, texture du tissu,
+   cheveux, lumière, décor habité. Pas de voxel, de boîte ou de HUD inventé.
+
+• Le téléphone possède une géométrie cohérente ; l’écran réel est autorisé ou une carte éditoriale
+   neutre est prévue.
+
+• La première image fonctionne sans le son ; le scénario est identifiable en 3 secondes.
+Gate 2 - avant export
+• Revoir chaque plan à vitesse réelle et image par image : mains, bouche, yeux, vêtements,
+   accessoires, éclairage, absence de morphing et de nouveaux figurants non prévus.
+
+• Dialogue naturel, exactement le texte validé, pas d’accélération. 3 répliques au maximum,
+   sous-titres blancs contour noir en postproduction, 2 lignes maximum, hors zones de boutons.
+
+• Hook dans le haut du cadre, sous-titres au-dessus de l’interface sociale. La chute occupe le
+   dernier plan ; le regard est maintenu au moins 1 s.
+
+• MP4 1080 × 1920, 15 s (tolérance technique d’une image), audio intelligible, absence de
+   watermark, extraits de musique protégés ou logos copiés.
+
+Arborescence et livraison
+IRLY_ORIGINALS/CHARACTER_BIBLE/ ; EP01_DUBAI/ ; EP02_BALI/ ; EP03_THAILANDE/ ; VOICES/ ;
+REFERENCES/ ; FINAL_EXPORTS/. Chaque épisode contient : scénario, 4 keyframes, 4 prompts
+image, 4 prompts motion, voix/bruitages, storyboard, miniature, description et MP4 final si le
+pipeline est accessible.
+
+
+   DERNIER ORDRE À CLAUDE
+
+   Commence maintenant par la fiche Nino + personnages du pilote + les 4 maquettes de
+   Dubaï. Ne produis ni ne factures les 3 vidéos avant validation. Si le rendu est trop simplifié,
+   recommence. Une fois validé, applique le pipeline aux 3 épisodes sans dégrader la qualité.
+
+
+
+
+IRLY   •   VERSION 01   /   PROMPT CLAUDE                                                            24
+
