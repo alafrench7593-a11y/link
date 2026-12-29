@@ -51,7 +51,9 @@ class Cast:
         key = (k, int(height))
         if key not in self.cache:
             im = self.ch[k]; r = height / im.height
-            self.cache[key] = im.resize((max(1, int(im.width * r)), int(height)), Image.LANCZOS)
+            out = im.resize((max(1, int(im.width * r)), int(height)), Image.LANCZOS)
+            if r > 1: out = out.filter(ImageFilter.UnsharpMask(radius=2, percent=90, threshold=2))
+            self.cache[key] = out
         return self.cache[key]
 
 def place(img, im, cx, by):
@@ -94,7 +96,7 @@ def phone(content):
     return im
 
 def phone_scene(bg, screen, t, t0, label):
-    img = bg.convert('RGBA').filter(ImageFilter.GaussianBlur(10))
+    img = bg.convert('RGBA'); img.alpha_composite(Image.new('RGBA', (W, H), (10, 12, 18, 110)))
     ph = phone(screen); ph = ph.resize((int(ph.width * .84), int(ph.height * .84)), Image.LANCZOS)
     k = pop(t, t0, .3); place(img, ph, 540, 1855 + (1 - k) * 400)
     ImageDraw.Draw(img).text((540, 110), label, font=font(FONT_UI, 34), fill=(255, 255, 255), anchor='mm')
@@ -205,11 +207,15 @@ def whoosh(dur, times):
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(st, -1, 1) * 32000).astype('<i2').tobytes())
     return path
 
-def render(frame, dur, vo, out, dips=(), sfx=()):
-    mus = music(dur, dips); fx = whoosh(dur, sfx)
+def render(frame, dur, vo, out, dips=(), sfx=(), track=None, track_start=0.0, track_vol=0.16):
+    mus = music(dur, dips) if track is None else track
+    fx = whoosh(dur, sfx)
+    if vo is None:
+        vo = SCR + '/silence.wav'
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-t', str(dur), vo], check=True)
     p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                          '-i', vo, '-i', mus, '-i', fx,
-                          '-filter_complex', '[2:a]volume=0.16[m];[3:a]volume=0.5[f];[1:a][m][f]amix=inputs=3:duration=longest:normalize=0,loudnorm=I=-14:TP=-1.2:LRA=11[a]',
+                          '-i', vo, '-ss', str(track_start), '-i', mus, '-i', fx,
+                          '-filter_complex', f'[2:a]volume={track_vol},afade=t=in:d=0.3,afade=t=out:st={dur - 1.5}:d=1.5[m];[3:a]volume=0.5[f];[1:a][m][f]amix=inputs=3:duration=longest:normalize=0,loudnorm=I=-14:TP=-1.2:LRA=11[a]',
                           '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-t', str(dur), out],
                          stdin=subprocess.PIPE)
     for i in range(int(dur * FPS)):
