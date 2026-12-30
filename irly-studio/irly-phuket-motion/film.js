@@ -73,8 +73,8 @@ function words(ctx, str, cx, y, size, color, t, t0, { weight = 800, step = 0.06,
   const L = layout(ctx, str, f, track * size); let x = align === 'center' ? cx - L.width / 2 : cx; const spW = size * 0.27 + track * size;
   str.split(' ').forEach((w, k) => {
     const Lw = layout(ctx, w, f, track * size), p = sp(t, t0 + k * step);
-    if (p > 0) { ctx.save(); ctx.beginPath(); ctx.rect(x - 30, y - size * 1.1, Lw.width + 60, size * 1.45); ctx.clip(); ctx.globalAlpha = ok;
-      ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = size * 0.3; text(ctx, w, x, y + (1 - p) * size * 1.15 - (1 - ok) * size * 0.4, f, color, 'left', track * size); ctx.restore(); }
+    if (p > 0) { ctx.save(); ctx.globalAlpha = ok * clamp(p * 1.4);
+      ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = size * 0.3; text(ctx, w, x, y + (1 - p) * size * 0.45 - (1 - ok) * size * 0.4, f, color, 'left', track * size); ctx.restore(); }
     x += Lw.width + spW;
   });
 }
@@ -163,8 +163,7 @@ function irlyPhuket(s, t, IMG, t0, { joinAt = 99, propAt = 99 } = {}) {
   // fond : le décor Phuket flouté, comme la photo de ville de l'écran d'accueil réel
   s.fillStyle = '#05060A'; s.fillRect(0, 0, SW, SH);
   const g = s.createLinearGradient(0, 0, 0, 1300); g.addColorStop(0, '#2A1A44'); g.addColorStop(0.6, '#7A3558'); g.addColorStop(1, 'rgba(5,6,10,1)'); s.fillStyle = g; s.fillRect(0, 0, SW, 1300);
-  s.save(); s.globalAlpha = 0.6; s.beginPath(); s.arc(SW * 0.72, 760, 220, 0, TAU); s.fillStyle = '#FFB36B'; s.fill(); s.restore();
-  const scroll = 980 * E.inOutCubic(prog(t, t0 + 2.6, t0 + 4.4));
+    const scroll = 980 * E.inOutCubic(prog(t, t0 + 2.6, t0 + 4.4));
   s.save(); s.translate(0, -scroll);
   // en-tête
   icon(s, 110, 170, 'map'); s.save(); text(s, 'I R L Y', 210, 192, F(44, 800), '#fff', 'left'); s.restore();
@@ -219,7 +218,7 @@ function plan(ctx, IMG, k, { fx = 0.5, fy = 0.5, zoom = 1, dim = 0 } = {}) {
   if (dim) { ctx.fillStyle = `rgba(7,8,11,${dim})`; ctx.fillRect(0, 0, W, H); }
 }
 // plan 3 : le téléphone de Nino affiche IRLY. Coins de l'écran violet mesurés sur l'image (fractions).
-const SCR = { tl: [0.453, 0.343], tr: [0.694, 0.351], bl: [0.435, 0.707] };
+const SCR = { tl: [0.437, 0.327], tr: [0.711, 0.338], bl: [0.418, 0.722] };
 function planPhone(ctx, t, IMG, zoom, t0) {
   const img = IMG.plan3; if (!img) return;
   const iw = img.width, ih = img.height, sc = Math.max(W / iw, H / ih) * zoom, fx = 0.57, fy = 0.53;
@@ -227,7 +226,8 @@ function planPhone(ctx, t, IMG, zoom, t0) {
   ctx.drawImage(img, ox, oy, iw * sc, ih * sc);
   const P = (q) => [ox + q[0] * iw * sc, oy + q[1] * ih * sc], tl = P(SCR.tl), tr = P(SCR.tr), bl = P(SCR.bl);
   ctx.save(); ctx.transform((tr[0] - tl[0]) / SW, (tr[1] - tl[1]) / SW, (bl[0] - tl[0]) / SH, (bl[1] - tl[1]) / SH, tl[0], tl[1]);
-  rrect(ctx, 0, 0, SW, SH, 120); ctx.clip(); irlyPhuket(ctx, t, IMG, t0); ctx.restore();
+  rrect(ctx, 0, 0, SW, SH, 150); ctx.clip(); irlyPhuket(ctx, t, IMG, t0);
+  const gl = ctx.createLinearGradient(0, 0, SW, SH); gl.addColorStop(0, 'rgba(255,255,255,0.10)'); gl.addColorStop(0.45, 'rgba(255,255,255,0)'); gl.addColorStop(1, 'rgba(0,0,0,0.25)'); ctx.fillStyle = gl; ctx.fillRect(0, 0, SW, SH); ctx.restore();
   // lueur de l'écran sur la main
   const cx = (tr[0] + bl[0]) / 2, cy = (tr[1] + bl[1]) / 2; ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(ctx, cx, cy, (bl[1] - tl[1]) * 0.9, '#C9B8FF', 0.12); ctx.restore();
 }
@@ -295,7 +295,7 @@ function s4(ctx, t, IMG) { // 13.39 – 21.6 l'app remplie
     tag(ctx, 'ILLUSTRATION · CONTENUS FICTIFS', 0.85, 1840); vignette(ctx, 0.4); return;
   }
   phuket(ctx, t, { zoom: 1.15, dim: 0.78 }); bokeh(ctx, t, 16, 0.3, 4); const pw = 580;
-  const k = sp(t, T.app - 0.1, SPRING.gentle), cy = lerp(H + 120, 1190, k);
+  const k = sp(t, T.app - 0.1, SPRING.gentle), cy = lerp(H + 120, 1120, k);
   phone(ctx, W / 2, cy, pw, (s) => { irlyPhuket(s, t, IMG, after ? T.join - 2.7 : T.app, { joinAt: after ? 19.45 : 99, propAt: after ? 20.6 : 99 }); if (after) sheet(s, t, 20.75); }, { tilt: -0.02 + 0.015 * Math.sin(t), rotY: 0.06 * Math.sin(t * 0.8) });
   shade(ctx, 0.82, 0.2);
   if (!after) {
@@ -363,7 +363,7 @@ M.film({
   draw(ctx, u, t, IMG) {
     if (t < 5.1) s1(ctx, t, IMG); else if (t < T.irly) s2(ctx, t, IMG); else if (t < T.app) s3(ctx, t, IMG); else if (t < T.later) s4(ctx, t, IMG);
     else if (t < T.chat) s5(ctx, t, IMG); else if (t < T.end) s6(ctx, t, IMG); else s7(ctx, t, IMG);
-    if (!(t >= T.exc && t < T.join)) subtitles(ctx, t, t >= T.app && t < T.later && !(t >= T.exc && t < T.join) ? 1720 : 1580);
+    if (!(t >= T.exc && t < T.later)) subtitles(ctx, t, t >= T.app && t < T.later && !(t >= T.exc && t < T.join) ? 1720 : 1580);
   },
   post(ctx, u) { ctx.save(); ctx.globalAlpha = 0.03; for (let i = 0; i < 200; i++) { const x = hash01(i + Math.floor(u * 96) * 997, 3) * W, y = hash01(i + Math.floor(u * 96) * 991, 7) * H; ctx.fillStyle = i % 2 ? '#fff' : '#000'; ctx.fillRect(x, y, 3, 3); } ctx.restore(); },
 });
