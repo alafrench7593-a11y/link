@@ -198,6 +198,8 @@ function irlyPhuket(s, t, IMG, t0, { joinAt = 99, propAt = 99 } = {}) {
   if (propAt < 99) tap(s, t, propAt, SW / 2, SH - 140);
 }
 // une activité proposée (feuille qui monte)
+// vraie capture de l'app (1170x2532), avec défilement doux
+function real(s, IMG, key, scroll = 0) { const img = IMG[key]; s.fillStyle = '#000'; s.fillRect(0, 0, SW, SH); if (img) s.drawImage(img, 0, -scroll, SW, SW * img.height / img.width); }
 function sheet(s, t, t0) {
   const p = E.outCubic(prog(t, t0, t0 + 0.45)); if (p <= 0) return;
   s.fillStyle = `rgba(0,0,0,${0.5 * p})`; s.fillRect(0, 0, SW, SH);
@@ -226,7 +228,7 @@ function planPhone(ctx, t, IMG, zoom, t0) {
   ctx.drawImage(img, ox, oy, iw * sc, ih * sc);
   const P = (q) => [ox + q[0] * iw * sc, oy + q[1] * ih * sc], tl = P(SCR.tl), tr = P(SCR.tr), bl = P(SCR.bl);
   ctx.save(); ctx.transform((tr[0] - tl[0]) / SW, (tr[1] - tl[1]) / SW, (bl[0] - tl[0]) / SH, (bl[1] - tl[1]) / SH, tl[0], tl[1]);
-  rrect(ctx, 0, 0, SW, SH, 150); ctx.clip(); irlyPhuket(ctx, t, IMG, t0);
+  rrect(ctx, 0, 0, SW, SH, 150); ctx.clip(); real(ctx, IMG, 'rHome', 0);
   const gl = ctx.createLinearGradient(0, 0, SW, SH); gl.addColorStop(0, 'rgba(255,255,255,0.10)'); gl.addColorStop(0.45, 'rgba(255,255,255,0)'); gl.addColorStop(1, 'rgba(0,0,0,0.25)'); ctx.fillStyle = gl; ctx.fillRect(0, 0, SW, SH); ctx.restore();
   // lueur de l'écran sur la main
   const cx = (tr[0] + bl[0]) / 2, cy = (tr[1] + bl[1]) / 2; ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(ctx, cx, cy, (bl[1] - tl[1]) * 0.9, '#C9B8FF', 0.12); ctx.restore();
@@ -292,11 +294,11 @@ function s4(ctx, t, IMG) { // 13.39 – 21.6 l'app remplie
     pill(ctx, '100 % gratuit', W / 2, 200, 44, C.ink, C.gold, { k: sp(t, 13.8, SPRING.bouncy) });
     big(ctx, 'Rencontre des Français', 320, 80, '#fff', t, 14.72, { out: T.exc - 0.15 });
     big(ctx, 'autour de toi.', 410, 80, C.gold, t, 15.68, { out: T.exc - 0.15 });
-    tag(ctx, 'ILLUSTRATION · CONTENUS FICTIFS', 0.85, 1840); vignette(ctx, 0.4); return;
+    tag(ctx, 'VRAIE CAPTURE DE L’APP · CONTENU DE DÉMO', 0.85, 1840); vignette(ctx, 0.4); return;
   }
   phuket(ctx, t, { zoom: 1.15, dim: 0.78 }); bokeh(ctx, t, 16, 0.3, 4); const pw = 580;
   const k = sp(t, T.app - 0.1, SPRING.gentle), cy = lerp(H + 120, 1120, k);
-  phone(ctx, W / 2, cy, pw, (s) => { irlyPhuket(s, t, IMG, after ? T.join - 2.7 : T.app, { joinAt: after ? 19.45 : 99, propAt: after ? 20.6 : 99 }); if (after) sheet(s, t, 20.75); }, { tilt: -0.02 + 0.015 * Math.sin(t), rotY: 0.06 * Math.sin(t * 0.8) });
+  phone(ctx, W / 2, cy, pw, (s) => { real(s, IMG, 'rSocial', 0); tap(s, t, 19.45, 838, 1473); tap(s, t, 20.6, 580, 2142); }, { tilt: -0.02 + 0.015 * Math.sin(t), rotY: 0.06 * Math.sin(t * 0.8) });
   shade(ctx, 0.82, 0.2);
   if (!after) {
     pill(ctx, '100 % gratuit', W / 2, 230, 44, C.ink, C.gold, { k: sp(t, 13.8, SPRING.bouncy) });
@@ -306,7 +308,7 @@ function s4(ctx, t, IMG) { // 13.39 – 21.6 l'app remplie
     big(ctx, 'Rejoins une activité…', 220, 74, '#fff', t, T.join, { out: T.later - 0.2 });
     big(ctx, '…ou propose la tienne.', 315, 74, C.gold, t, T.prop, { out: T.later - 0.2 });
   }
-  tag(ctx, 'APERÇU ILLUSTRÉ · CONTENUS FICTIFS', 0.85, 1880 - 40);
+  tag(ctx, 'VRAIE CAPTURE DE L’APP · CONTENU DE DÉMO', 0.85, 1880 - 40);
   vignette(ctx, 0.4);
 }
 function s5(ctx, t, IMG) { // 21.6 – 24.8 trois jours plus tard : le dîner au marché de nuit
@@ -357,7 +359,7 @@ M.film({
   fonts: [F(100, 800), F(40, 700)],
   images: {
     ...Object.fromEntries([1, 2, 3, 4].map((i) => ['plan' + i, `plans/plan${i}.jpg`])),
-    ...Object.fromEntries(FACES.map((n, i) => ['face' + i, `assets/faces/${n}.jpg`])), logo: 'assets/irly_wordmark_ivory.png',
+    ...Object.fromEntries(FACES.map((n, i) => ['face' + i, `assets/faces/${n}.jpg`])), logo: 'assets/irly_wordmark_ivory.png', rHome: 'assets/real_fr/home_03.png', rSocial: 'assets/real_fr/social_01.png',
   },
   hits: HITS, samples: 4,
   draw(ctx, u, t, IMG) {
