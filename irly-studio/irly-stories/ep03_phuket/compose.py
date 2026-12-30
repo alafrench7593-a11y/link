@@ -31,18 +31,10 @@ else:
     CHAT = ('Les copines', 'Léa, Sarah, Chloé', (('Léa', "Meuf, c'est qui", 'toutes ces filles ?'), ('Sarah', '???', None), ('Chloé', 'On peut encore', 'venir ?')))
     END2 = 'Reviens avec des copines.'
     GROUP = lambda s: (('g', 'curly', GIRLS, 110, 910), ('g', 'blonde', GIRLS, 320, 900), ('g', 'red', GIRLS, 975, 900), ('g', 'beard', GIRLS, 775, 930), ('h', 'cheers', GIRLS, 545, 1030))
-    VO = None; TRACK_VOL = 0.55; EXTRA = []
-    LINES = [(5.1, 7.2, 'Ses copines lui ont mis un plan.'), (7.2, 9.0, 'Jour 3 en Thaïlande.'),
-             (9.0, 10.65, 'Sa seule conversation : la dame du massage.'), (10.65, 13.3, 'Puis elle tombe sur IRLY.'),
-             (13.3, 16.4, "L'appli 100 % gratuite pour rencontrer des Français autour de toi."),
-             (16.4, 19.2, 'Excursions, beach clubs, soirées, restos…'), (19.2, 21.6, 'Tu rejoins une activité ou tu proposes la tienne.'),
-             (21.6, 24.8, 'Trois jours plus tard…'), (25.3, 27.6, "Meuf, c'est qui toutes ces filles ?"), (27.6, 29.0, 'Inès range son téléphone.')]
-    CHUNKS = []
-    for a, z, txt in LINES:  # pseudo word timings: karaoke highlight, ≤4 words per chunk
-        ws = txt.split(' '); groups = [ws[i:i + 4] for i in range(0, len(ws), 4)]; span = (z - a) / len(groups)
-        for gi, g in enumerate(groups):
-            g0 = a + gi * span; step = span * .8 / len(g)
-            CHUNKS.append([{'text': w, 'start': g0 + i * step, 'end': g0 + (i + 1) * step if i + 1 < len(g) else g0 + span - .16} for i, w in enumerate(g)])
+    # same narrator as the man version; the only line naming Nino (2.1-4.6 s) is muted
+    CHUNKS = [c for c in load_words(HERE + '/audio/words.json') if not (2.1 <= c[0]['start'] < 4.6)]
+    VO = HERE + '/audio/vo_femme.mp3'; TRACK_VOL = 0.22
+    EXTRA = [(21.6, 24.8, 'Trois jours plus tard…'), (25.3, 27.6, "Meuf, c'est qui toutes ces filles ?"), (27.6, 29.0, 'Inès range son téléphone.')]
 
 # ---------- backgrounds ----------
 def sky(d, top, bot, h0, h1):
